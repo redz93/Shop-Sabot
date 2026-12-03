@@ -1,0 +1,31 @@
+<div data-cart-drawer>
+  <span data-count="{{ cart.item_count }}" hidden></span>
+  <div class="veil" data-veil></div>
+  <aside class="drawer" data-drawer aria-label="Panier" aria-hidden="true">
+    <div class="rt"><h3>Panier</h3><button class="ico" data-close aria-label="Fermer">✕</button></div>
+    {%- if cart.item_count > 0 -%}
+      {% render 'free-shipping-bar' %}
+      <div style="overflow:auto;flex:1">
+        {%- for item in cart.items -%}
+          <div class="line">
+            <div class="pic">{% if item.image %}{% assign a = item.image.alt | default: item.product.title %}{{ item.image | image_url: width: 160 | image_tag: alt: a, loading: 'lazy' }}{% endif %}</div>
+            <div><b>{{ item.product.title }}</b>{% unless item.product.has_only_default_variant %}<small>{{ item.variant.title }}</small>{% endunless %}
+              <div class="qty" style="margin-top:6px">
+                <button data-line="{{ forloop.index }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="Moins">−</button><b>{{ item.quantity }}</b><button data-line="{{ forloop.index }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="Plus">+</button>
+              </div></div>
+            <div style="text-align:right">{{ item.final_line_price | money }}<br><button class="ico" data-line="{{ forloop.index }}" data-qty="0" style="font-size:.8rem;color:var(--mute)">Supprimer</button></div>
+          </div>
+        {%- endfor -%}
+      </div>
+      <div style="padding-top:14px">
+        <div class="rt"><b>Sous-total</b><b>{{ cart.total_price | money }}</b></div>
+        <p class="note" style="margin:8px 0 12px">Frais de livraison et taxes calculés à l’étape suivante.</p>
+        <form action="{{ routes.cart_url }}" method="post"><button class="btn full" name="checkout">Passer commande</button></form>
+      </div>
+    {%- else -%}
+      <p style="margin-top:20px">Votre panier est vide.</p>
+      <a class="btn" href="{{ routes.all_products_collection_url }}">Voir la collection</a>
+    {%- endif -%}
+  </aside>
+</div>
+{% schema %}{ "name": "Panier latéral" }{% endschema %}

@@ -1,0 +1,13 @@
+<section><div class="wrap"><div class="quote">
+  {% if section.settings.image %}<div style="max-width:720px;margin:0 auto 28px;border-radius:18px;overflow:hidden">{{ section.settings.image | image_url: width: 1400 | image_tag: alt: section.settings.alt, loading: 'lazy' }}</div>{% endif %}
+  <h2>{{ section.settings.heading }}</h2>
+  <p>{{ section.settings.text }}</p>
+</div></div></section>
+{% schema %}
+{ "name": "Lifestyle", "settings": [
+  { "type": "image_picker", "id": "image", "label": "Photo lifestyle" },
+  { "type": "text", "id": "alt", "label": "Texte alternatif de la photo" },
+  { "type": "text", "id": "heading", "label": "Titre", "default": "Pensés pour votre quotidien" },
+  { "type": "textarea", "id": "text", "label": "Texte", "default": "Une silhouette simple, une allure affirmée. Nos sabots s’accordent facilement à vos tenues et vous accompagnent au fil des saisons." } ],
+  "presets": [ { "name": "Lifestyle" } ] }
+{% endschema %}

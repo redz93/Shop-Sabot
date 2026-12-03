@@ -1,0 +1,5 @@
+{ "sections": { "main": { "type": "faq", "blocks": {
+  "q1": { "type": "qa", "settings": { "question": "Comment choisir ma taille ?", "answer": "<p>À compléter.</p>" } },
+  "q2": { "type": "qa", "settings": { "question": "Quels sont les délais de livraison ?", "answer": "<p>À compléter avec les délais réels.</p>" } },
+  "q3": { "type": "qa", "settings": { "question": "Comment effectuer un retour ?", "answer": "<p>À compléter avec votre politique de retour.</p>" } } },
+  "block_order": ["q1", "q2", "q3"] } }, "order": ["main"] }

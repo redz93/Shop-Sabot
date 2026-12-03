@@ -1,0 +1,27 @@
+{%- assign s = section.settings -%}
+<div class="wrap hero loadin">
+  <div>
+    <h1>{{ s.heading }}</h1>
+    <p class="sub">{{ s.subheading }}</p>
+    <div class="row">
+      {% if s.btn1_label != blank %}<a class="btn" href="{{ s.btn1_link | default: routes.all_products_collection_url }}">{{ s.btn1_label }}</a>{% endif %}
+      {% if s.btn2_label != blank %}<a class="btn ghost" href="{{ s.btn2_link | default: routes.all_products_collection_url }}">{{ s.btn2_label }}</a>{% endif %}
+    </div>
+  </div>
+  <div class="ph">
+    {%- if s.image -%}{{ s.image | image_url: width: 1100 | image_tag: alt: s.alt, loading: 'eager' }}
+    {%- else -%}<img class="mult" src="{{ 'sabot-sable.jpg' | asset_url }}" alt="{{ s.alt | escape }}" width="900" height="900">{%- endif -%}
+  </div>
+</div>
+{% schema %}
+{ "name": "Hero", "settings": [
+  { "type": "text", "id": "heading", "label": "Titre", "default": "Sabots femme : le confort, avec allure." },
+  { "type": "textarea", "id": "subheading", "label": "Sous-titre", "default": "Des sabots pensés pour accompagner chacun de vos pas, avec style et simplicité." },
+  { "type": "text", "id": "btn1_label", "label": "Bouton principal", "default": "Découvrir la collection" },
+  { "type": "url", "id": "btn1_link", "label": "Lien du bouton principal" },
+  { "type": "text", "id": "btn2_label", "label": "Bouton secondaire", "default": "Trouver mon style" },
+  { "type": "url", "id": "btn2_link", "label": "Lien du bouton secondaire" },
+  { "type": "image_picker", "id": "image", "label": "Photo lifestyle (sinon photo produit fournie)" },
+  { "type": "text", "id": "alt", "label": "Texte alternatif", "default": "Sabot femme à plateforme et double boucle, coloris sable" } ],
+  "presets": [ { "name": "Hero" } ] }
+{% endschema %}

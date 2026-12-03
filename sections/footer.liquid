@@ -1,0 +1,24 @@
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><b class="logo" style="font-size:1.2rem">{{ settings.brand_name | default: shop.name }}</b>{{ section.settings.tagline }}</div>
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}><b>{{ block.settings.heading }}</b>
+          {% if block.settings.menu != blank %}{% for l in block.settings.menu.links %}<a href="{{ l.url }}">{{ l.title }}</a>{% endfor %}{% endif %}
+        </div>
+      {%- endfor -%}
+      <div><b>Légal</b>
+        {% for policy in shop.policies %}<a href="{{ policy.url }}">{{ policy.title }}</a>{% endfor %}
+        {% if settings.social_instagram != blank %}<a href="{{ settings.social_instagram }}" rel="noopener">Instagram</a>{% endif %}
+      </div>
+    </div>
+    <p style="margin-top:28px;font-size:.82rem">© {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+  </div>
+</footer>
+{% schema %}
+{ "name": "Pied de page", "settings": [
+  { "type": "text", "id": "tagline", "label": "Slogan", "default": "Le confort, avec allure." } ],
+  "blocks": [ { "type": "column", "name": "Colonne de liens", "limit": 3, "settings": [
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Boutique" },
+    { "type": "link_list", "id": "menu", "label": "Menu" } ] } ] }
+{% endschema %}

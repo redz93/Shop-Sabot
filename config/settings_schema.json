@@ -1,0 +1,17 @@
+[
+  { "name": "theme_info", "theme_name": "Maison Sabot", "theme_version": "1.0.0", "theme_author": "Maison Sabot", "theme_documentation_url": "https://help.shopify.com/fr/manual/online-store/themes", "theme_support_url": "https://help.shopify.com/fr" },
+  { "name": "Couleurs", "settings": [
+    { "type": "color", "id": "color_page", "label": "Fond des pages", "default": "#ffffff" },
+    { "type": "color", "id": "color_nav", "label": "Fond du menu", "default": "#f6f1e8" },
+    { "type": "color", "id": "color_cream", "label": "Fond des sections crème", "default": "#f6f1e8" },
+    { "type": "color", "id": "color_sand", "label": "Sable (cadres photos, badges)", "default": "#e6d9c3" },
+    { "type": "color", "id": "color_ink", "label": "Texte", "default": "#3b2a20" },
+    { "type": "color", "id": "color_accent", "label": "Boutons et accents", "default": "#4a3224" }
+  ] },
+  { "name": "Marque", "settings": [
+    { "type": "text", "id": "brand_name", "label": "Nom de la marque", "default": "MAISON SABOT" },
+    { "type": "number", "id": "free_shipping_threshold", "label": "Seuil de livraison offerte (€)", "info": "Affichage de la barre de progression uniquement. Configurez la vraie règle dans Paramètres > Expédition.", "default": 50 },
+    { "type": "url", "id": "social_instagram", "label": "Lien Instagram" },
+    { "type": "image_picker", "id": "share_image", "label": "Image de partage (réseaux sociaux)" }
+  ] }
+]

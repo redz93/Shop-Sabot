@@ -1,0 +1,22 @@
+{%- assign s = section.settings -%}{%- assign p = s.product -%}
+<section class="tint"><div class="wrap feat">
+  <div class="pic">
+    {%- if p and p.featured_media -%}{% assign a = p.featured_media.alt | default: p.title %}{{ p.featured_media | image_url: width: 900 | image_tag: alt: a, loading: 'lazy' }}
+    {%- else -%}<img src="{{ 'sabot-noir.jpg' | asset_url }}" alt="Sabot femme noir à plateforme et double boucle" width="900" height="900" loading="lazy">{%- endif -%}
+  </div>
+  <div>
+    {% if s.badge != blank %}<span class="badge">{{ s.badge }}</span>{% endif %}
+    <h2>{{ p.title | default: 'Le Sabot Élégance' }}</h2>
+    <p>{% if p %}{{ p.description | strip_html | truncatewords: 30 }}{% else %}{{ s.fallback_text }}{% endif %}</p>
+    <p class="price">{% if p %}{% render 'price', variant: p.selected_or_first_available_variant %}{% endif %}</p>
+    <a class="btn" href="{{ p.url | default: routes.all_products_collection_url }}">{{ s.button }}</a>
+  </div>
+</div></section>
+{% schema %}
+{ "name": "Produit mis en avant", "settings": [
+  { "type": "product", "id": "product", "label": "Produit" },
+  { "type": "text", "id": "badge", "label": "Badge", "info": "Gardez « Best-seller » uniquement s’il est justifié. Laissez vide sinon.", "default": "Best-seller" },
+  { "type": "text", "id": "button", "label": "Bouton", "default": "Découvrir le produit" },
+  { "type": "textarea", "id": "fallback_text", "label": "Texte si aucun produit n’est choisi", "default": "Sabot à plateforme et double boucle. Choisissez votre produit dans les réglages de cette section." } ],
+  "presets": [ { "name": "Produit mis en avant" } ] }
+{% endschema %}

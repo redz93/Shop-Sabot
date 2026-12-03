@@ -1,0 +1,9 @@
+<div class="wrap page loadin"><h1>{{ page.title }}</h1>
+  {%- for block in section.blocks -%}<details {{ block.shopify_attributes }}><summary>{{ block.settings.question }}</summary><div class="rte" style="margin-top:10px;color:var(--mute)">{{ block.settings.answer }}</div></details>{%- endfor -%}
+</div>
+{% schema %}
+{ "name": "FAQ", "blocks": [ { "type": "qa", "name": "Question", "settings": [
+  { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+  { "type": "richtext", "id": "answer", "label": "Réponse", "default": "<p>Réponse.</p>" } ] } ],
+  "presets": [ { "name": "FAQ" } ] }
+{% endschema %}

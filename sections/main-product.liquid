@@ -1,0 +1,56 @@
+{%- assign s = section.settings -%}
+{%- assign cur = product.selected_or_first_available_variant -%}
+{%- assign first_id = cur.featured_media.id | default: product.featured_media.id -%}
+<div class="wrap prod loadin">
+  <div>
+    {%- for m in product.media -%}
+      {%- assign a = m.alt | default: product.title -%}
+      <div class="pic zoom" data-media-main="{{ m.id }}"{% unless m.id == first_id %} hidden{% endunless %} title="Cliquer pour zoomer">{{ m.preview_image | image_url: width: 1400 | image_tag: alt: a, loading: 'lazy' }}</div>
+    {%- endfor -%}
+    {%- if product.media.size > 1 -%}
+      <div class="thumbs">{% for m in product.media %}<button type="button" data-thumb="{{ m.id }}" aria-pressed="{% if m.id == first_id %}true{% else %}false{% endif %}" aria-label="Photo {{ forloop.index }}">{{ m.preview_image | image_url: width: 160 | image_tag: alt: '', loading: 'lazy' }}</button>{% endfor %}</div>
+    {%- endif -%}
+  </div>
+  <div>
+    <h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">{{ product.title }}</h1>
+    <p class="price" data-price>{% render 'price', variant: cur %}</p>
+    <div class="rte">{{ product.description }}</div>
+    {%- form 'product', product, data-product-form: true -%}
+      <input type="hidden" name="id" value="{{ cur.id }}">
+      {%- unless product.has_only_default_variant -%}
+        {%- for opt in product.options_with_values -%}
+          {%- assign oi = forloop.index0 -%}
+          <div class="opt"><span>{{ opt.name }} : <b data-optval="{{ oi }}" style="font-weight:500">{{ opt.selected_value }}</b></span>
+            <div class="chips">
+              {%- for v in opt.values -%}
+                <input class="vh" type="radio" id="o{{ oi }}-{{ forloop.index0 }}" name="opt{{ oi }}" value="{{ v | escape }}"{% if opt.selected_value == v %} checked{% endif %}>
+                <label class="chip" for="o{{ oi }}-{{ forloop.index0 }}">{{ v }}</label>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endunless -%}
+      {%- if s.size_guide != blank -%}<details class="sg"><summary>Guide des tailles</summary><div class="rte">{{ s.size_guide }}</div></details>{%- endif -%}
+      <div class="opt"><span>Quantité</span><div class="qty"><button type="button" data-qty-step="-1" aria-label="Moins">−</button><input type="number" name="quantity" value="1" min="1" aria-label="Quantité"><button type="button" data-qty-step="1" aria-label="Plus">+</button></div></div>
+      <button class="btn full" type="submit" data-add="Ajouter au panier" data-sold="Épuisé" data-unavailable="Indisponible"{% unless cur.available %} disabled{% endunless %}>{% if cur.available %}Ajouter au panier{% else %}Épuisé{% endif %}</button>
+      <span class="err" data-err role="alert"></span>
+    {%- endform -%}
+    <ul class="trust">
+      {%- for i in (1..4) -%}{%- assign k = 'trust_' | append: i -%}{%- if s[k] != blank -%}<li>{{ s[k] }}</li>{%- endif -%}{%- endfor -%}
+    </ul>
+    {%- for block in section.blocks -%}<details {{ block.shopify_attributes }}><summary>{{ block.settings.question }}</summary><div class="rte" style="margin-top:10px;color:var(--mute)">{{ block.settings.answer }}</div></details>{%- endfor -%}
+  </div>
+</div>
+<script type="application/json" data-variants>{{ product.variants | json }}</script>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+{% schema %}
+{ "name": "Fiche produit", "settings": [
+  { "type": "richtext", "id": "size_guide", "label": "Guide des tailles", "info": "Copiez ici le tableau des tailles confirmé par votre fournisseur." },
+  { "type": "text", "id": "trust_1", "label": "Réassurance 1", "default": "Paiement sécurisé" },
+  { "type": "text", "id": "trust_2", "label": "Réassurance 2", "default": "Informations de livraison transparentes" },
+  { "type": "text", "id": "trust_3", "label": "Réassurance 3", "default": "Politique de retour consultable" },
+  { "type": "text", "id": "trust_4", "label": "Réassurance 4", "default": "Service client par e-mail" } ],
+  "blocks": [ { "type": "faq", "name": "Question FAQ", "limit": 10, "settings": [
+    { "type": "text", "id": "question", "label": "Question", "default": "Comment choisir ma taille ?" },
+    { "type": "richtext", "id": "answer", "label": "Réponse", "default": "<p>À compléter avec les informations réelles du produit.</p>" } ] } ] }
+{% endschema %}

@@ -1,0 +1,6 @@
+{ "type": "footer", "name": "Groupe de pied de page", "sections": {
+  "footer": { "type": "footer", "blocks": {
+    "c1": { "type": "column", "settings": { "heading": "Boutique", "menu": "main-menu" } },
+    "c2": { "type": "column", "settings": { "heading": "Informations", "menu": "footer" } } },
+    "block_order": ["c1", "c2"] } },
+  "order": ["footer"] }

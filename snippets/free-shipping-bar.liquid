@@ -1,0 +1,6 @@
+{%- assign threshold = settings.free_shipping_threshold | times: 100 -%}
+{%- if threshold > 0 -%}
+  {%- assign left = threshold | minus: cart.total_price -%}
+  <p style="font-size:.9rem;margin:6px 0 0">{% if left > 0 %}Plus que {{ left | money }} pour la livraison offerte{% else %}Livraison offerte{% endif %}</p>
+  <div class="prog"><i style="width:{% if left > 0 %}{{ cart.total_price | times: 100.0 | divided_by: threshold }}{% else %}100{% endif %}%"></i></div>
+{%- endif -%}

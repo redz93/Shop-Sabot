@@ -1,0 +1,14 @@
+{ "sections": {
+  "hero": { "type": "hero" },
+  "featured": { "type": "featured-product" },
+  "perks": { "type": "perks", "blocks": {
+    "p1": { "type": "perk", "settings": { "icon": "comfort", "title": "Confort au quotidien", "text": "Une coupe facile à enfiler." } },
+    "p2": { "type": "perk", "settings": { "icon": "style", "title": "Style intemporel", "text": "Une silhouette simple à associer." } },
+    "p3": { "type": "perk", "settings": { "icon": "secure", "title": "Achat sécurisé", "text": "Paiement protégé." } },
+    "p4": { "type": "perk", "settings": { "icon": "service", "title": "Service client à votre écoute", "text": "Une équipe joignable par e-mail." } } },
+    "block_order": ["p1", "p2", "p3", "p4"] },
+  "lifestyle": { "type": "lifestyle" },
+  "colors": { "type": "color-cards" },
+  "reviews": { "type": "reviews" },
+  "newsletter": { "type": "newsletter" } },
+  "order": ["hero", "featured", "perks", "lifestyle", "colors", "reviews", "newsletter"] }

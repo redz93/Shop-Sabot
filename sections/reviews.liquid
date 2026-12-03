@@ -1,0 +1,12 @@
+<section style="padding-top:0"><div class="wrap">
+  <h2>{{ section.settings.heading }}</h2>
+  {%- for block in section.blocks -%}{% render block %}{%- else -%}
+    <div class="rev">{{ section.settings.placeholder }}</div>
+  {%- endfor -%}
+</div></section>
+{% schema %}
+{ "name": "Avis clients", "settings": [
+  { "type": "text", "id": "heading", "label": "Titre", "default": "Avis clients" },
+  { "type": "textarea", "id": "placeholder", "label": "Texte d’attente", "default": "Les avis apparaîtront ici dès réception des premiers retours clients vérifiés. Aucun avis n’est affiché tant qu’il n’est pas réel." } ],
+  "blocks": [ { "type": "@app" } ], "presets": [ { "name": "Avis clients" } ] }
+{% endschema %}

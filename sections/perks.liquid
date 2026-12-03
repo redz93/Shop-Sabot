@@ -1,0 +1,12 @@
+<div class="wrap"><div class="perks">
+  {%- for block in section.blocks -%}
+    <div class="perk" {{ block.shopify_attributes }}>{% render 'icon', name: block.settings.icon %}<h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div>
+  {%- endfor -%}
+</div></div>
+{% schema %}
+{ "name": "Avantages", "max_blocks": 4, "blocks": [ { "type": "perk", "name": "Avantage", "settings": [
+  { "type": "select", "id": "icon", "label": "Icône", "default": "comfort", "options": [ { "value": "comfort", "label": "Confort" }, { "value": "style", "label": "Style" }, { "value": "secure", "label": "Sécurité" }, { "value": "service", "label": "Service" } ] },
+  { "type": "text", "id": "title", "label": "Titre", "default": "Confort au quotidien" },
+  { "type": "text", "id": "text", "label": "Texte", "default": "Une coupe facile à enfiler." } ] } ],
+  "presets": [ { "name": "Avantages" } ] }
+{% endschema %}

@@ -1,0 +1,20 @@
+<section style="padding-top:0"><div class="wrap"><div class="news">
+  <h2>{{ section.settings.heading }}</h2>
+  <p>{{ section.settings.text }}</p>
+  {%- form 'customer', id: 'newsletter' -%}
+    {%- if form.posted_successfully? -%}<p>Merci, vous êtes inscrite.</p>
+    {%- else -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <input type="email" name="contact[email]" required placeholder="Votre e-mail" aria-label="Adresse e-mail" autocomplete="email">
+      <button class="btn">{{ section.settings.button }}</button>
+      {%- if form.errors -%}<p class="err">{{ form.errors | default_errors }}</p>{%- endif -%}
+    {%- endif -%}
+  {%- endform -%}
+</div></div></section>
+{% schema %}
+{ "name": "Newsletter", "settings": [
+  { "type": "text", "id": "heading", "label": "Titre", "default": "Une touche de style dans votre boîte mail" },
+  { "type": "textarea", "id": "text", "label": "Texte", "default": "Recevez nos nouveautés, nos inspirations et nos offres exclusives." },
+  { "type": "text", "id": "button", "label": "Bouton", "default": "Je m’inscris" } ],
+  "presets": [ { "name": "Newsletter" } ] }
+{% endschema %}

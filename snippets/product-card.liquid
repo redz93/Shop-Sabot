@@ -1,0 +1,5 @@
+<a class="card" href="{{ product.url }}">
+  <div class="pic">{% if product.featured_media %}{% assign a = product.featured_media.alt | default: product.title %}{{ product.featured_media | image_url: width: 700 | image_tag: alt: a, loading: 'lazy' }}{% endif %}</div>
+  <h3>{{ product.title }}</h3>
+  <span>{% if product.price_varies %}À partir de {% endif %}{{ product.price | money }}{% if product.compare_at_price > product.price %} <s style="color:var(--mute)">{{ product.compare_at_price | money }}</s>{% endif %}</span>
+</a>

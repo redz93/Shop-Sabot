@@ -1,0 +1,7 @@
+{ "sections": { "main": { "type": "main-product", "blocks": {
+  "q1": { "type": "faq", "settings": { "question": "Comment choisir ma taille ?", "answer": "<p>Consultez le guide des tailles. À compléter avec les mesures du fournisseur.</p>" } },
+  "q2": { "type": "faq", "settings": { "question": "Quels coloris sont disponibles ?", "answer": "<p>Les coloris sont indiqués au-dessus du bouton d’ajout au panier.</p>" } },
+  "q3": { "type": "faq", "settings": { "question": "Quels sont les délais de livraison ?", "answer": "<p>À compléter avec les délais réels confirmés par votre fournisseur.</p>" } },
+  "q4": { "type": "faq", "settings": { "question": "Comment effectuer un retour ?", "answer": "<p>Consultez notre politique de retour et de remboursement en bas de page.</p>" } },
+  "q5": { "type": "faq", "settings": { "question": "Comment entretenir mes sabots ?", "answer": "<p>À compléter selon la matière confirmée par le fournisseur.</p>" } } },
+  "block_order": ["q1", "q2", "q3", "q4", "q5"] } }, "order": ["main"] }

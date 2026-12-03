@@ -1,0 +1,1 @@
+{%- if variant.compare_at_price > variant.price -%}<s style="color:var(--mute)">{{ variant.compare_at_price | money }}</s> {% endif -%}{{ variant.price | money }}

@@ -1,0 +1,29 @@
+{%- assign p = section.settings.product -%}
+<section class="tint"><div class="wrap">
+  <h2>{{ section.settings.heading }}</h2>
+  {%- if p -%}
+    {%- assign ci = -1 -%}
+    {%- for o in p.options_with_values -%}{%- if o.name == 'Couleur' or o.name == 'Color' %}{% assign ci = forloop.index0 %}{% assign colors = o.values %}{% endif -%}{%- endfor -%}
+    {%- if ci >= 0 -%}
+      <div class="cards">
+        {%- for c in colors -%}
+          {%- assign shown = false -%}
+          {%- for v in p.variants -%}
+            {%- if shown == false and v.options[ci] == c -%}{%- assign shown = true -%}
+              <a class="card" href="{{ v.url }}">
+                <div class="pic">{% assign img = v.featured_media | default: p.featured_media %}{% if img %}{% assign a = img.alt | default: p.title | append: ' ' | append: c %}{{ img | image_url: width: 700 | image_tag: alt: a, loading: 'lazy' }}{% endif %}</div>
+                <h3>{{ c }}</h3><span>{{ v.price | money }}</span>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  {%- else -%}<p class="note">Choisissez un produit dont une option s’appelle « Couleur ».</p>{%- endif -%}
+</div></section>
+{% schema %}
+{ "name": "Coloris", "settings": [
+  { "type": "text", "id": "heading", "label": "Titre", "default": "La collection" },
+  { "type": "product", "id": "product", "label": "Produit (option « Couleur »)" } ],
+  "presets": [ { "name": "Coloris" } ] }
+{% endschema %}

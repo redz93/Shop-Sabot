@@ -1,0 +1,9 @@
+<div class="wrap page loadin" style="max-width:1180px">
+  <h1 style="font-size:clamp(2.4rem,6vw,4rem)">{{ collection.title }}</h1>
+  {% if collection.description != blank %}<div class="sub rte">{{ collection.description }}</div>{% endif %}
+  {%- paginate collection.products by 12 -%}
+    <div class="cards" style="margin-top:28px">{% for product in collection.products %}{% render 'product-card', product: product %}{% else %}<p>Aucun produit pour le moment.</p>{% endfor %}</div>
+    {%- if paginate.pages > 1 -%}<div class="pagination">{{ paginate | default_pagination }}</div>{%- endif -%}
+  {%- endpaginate -%}
+</div>
+{% schema %}{ "name": "Collection" }{% endschema %}
